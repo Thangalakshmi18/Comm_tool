@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-card">
+    <h2>Grammar Lessons</h2>
+    <ul>
+        {% for lesson in lessons %}
+            <li>
+                <a href="{{ url_for('lesson_view', lesson_id=lesson.id) }}">
+                    {{ lesson.title }}
+                </a>
+                {% if lesson.id in completed %}
+                    ✅
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

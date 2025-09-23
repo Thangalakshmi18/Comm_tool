@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-card">
+    <h2>Review Completed Lessons</h2>
+    {% for lesson in lessons %}
+        <div class="result-box">
+            <h4>{{ lesson.title }}</h4>
+            <p>{{ lesson.content }}</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-card">
+    <h2>Quiz Results</h2>
+    <p>You scored {{ score }} out of {{ total }}</p>
+
+    {% for correct in feedback %}
+        {% if correct %}
+            <img src="{{ url_for('static', filename='correct.gif') }}" width="100">
+        {% else %}
+            <img src="{{ url_for('static', filename='wrong.gif') }}" width="100">
+        {% endif %}
+    {% endfor %}
+
+    <a href="{{ url_for('grammar_dashboard') }}" class="btn">Back to Lessons</a>
+</div>
+{% endblock %}

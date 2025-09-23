@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-card">
+    <h2>{{ lesson.title }}</h2>
+    <p>{{ lesson.content }}</p>
+
+    <div class="progress-info">
+        <p>Lesson {{ lesson.id }} of {{ total_lessons }}</p>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ progress_percent }}%;"></div>
+        </div>
+    </div>
+
+    <form method="POST">
+        {% for q in questions %}
+            <div class="form-group">
+                <label>{{ q.question }}</label><br>
+                {% for option in q.options %}
+                    <input type="radio" name="question_{{ q.id }}" value="{{ option }}"> {{ option }}<br>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn">Submit Quiz</button>
+    </form>
+</div>
+{% endblock %}

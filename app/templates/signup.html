@@ -1,17 +1,19 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Sign Up</h2>
-<form method="POST">
-    {{ form.hidden_tag() }}
-    <p>
-        {{ form.username.label }}<br>
-        {{ form.username(size=32) }}
-    </p>
-    <p>
-        {{ form.password.label }}<br>
-        {{ form.password(size=32) }}
-    </p>
-    <p>{{ form.submit() }}</p>
-</form>
-<p>Already have an account? <a href="{{ url_for('login') }}">Log in here</a></p>
+<div class="auth-card">
+    <h2>Sign Up</h2>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.username.label }}
+            {{ form.username(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ form.password.label }}
+            {{ form.password(class="form-control") }}
+        </div>
+        <button type="submit" class="btn">Sign Up</button>
+    </form>
+    <p class="switch-link">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+</div>
 {% endblock %}

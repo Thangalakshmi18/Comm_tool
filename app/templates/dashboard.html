@@ -1,5 +1,13 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Welcome, {{ current_user.username }}!</h2>
-<p>This page is empty for now — but you're logged in successfully.</p>
+<div class="auth-card">
+    <h2>Welcome, {{ current_user.username }}!</h2>
+    <p>Select a tool to begin:</p>
+    <ul class="tool-list">
+        <li><a href="{{ url_for('grammar_dashboard') }}">📝 Grammar Correction</a></li>
+        <li><a href="{{ url_for('pronunciation') }}">🔊 Pronunciation Practice</a></li>
+        <li><a href="{{ url_for('conversation') }}">💬 Conversation Simulation</a></li>
+        <li><a href="{{ url_for('feedback') }}">📈 Daily Feedback</a></li>
+    </ul>
+</div>
 {% endblock %}
